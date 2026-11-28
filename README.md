@@ -8,6 +8,13 @@
   <a href="https://github.com/Saatwik-V?tab=repositories">All repositories</a>
 </p>
 
+<p align="center">
+  <img src="assets/num-cgpa.svg" width="160" alt="CGPA 9.94 out of 10">
+  <a href="https://leetcode.com/u/Saatwik_V/"><img src="assets/num-leetcode.svg" width="160" alt="267 LeetCode problems solved"></a>
+  <img src="assets/num-scholarship.svg" width="160" alt="Prof. MRD Scholarship, 3 semesters">
+  <img src="assets/num-contributions.svg" width="160" alt="More than 460 GitHub contributions in the past year">
+</p>
+
 ## `~ $ whoami`
 
 ```text
@@ -21,22 +28,25 @@ Captain, PES University cricket team · Infini Cup and Udaan Cup champions
 
 ## `~ $ ls projects --pinned`
 
-<img src="assets/project-map.svg" width="100%" alt="Map of six pinned projects">
-
-| # | Project | In one line | Headline result |
-|:-:|---|---|---|
-| 01 | [**Fraud Monitor**](https://github.com/Saatwik-V/Distributed-Fraud-Monitoring-System) | Near real-time distributed fraud detection | **0** mismatches on baseline |
-| 02 | [**Drug Interactions**](https://github.com/Saatwik-V/drug-interaction-risk-discovery) | Indirect interaction paths across a medication list | **219,040** pairs preprocessed |
-| 03 | [**Jackfruit**](https://github.com/Saatwik-V/Software-Engineering-Jackfruit) | Lossless Huffman file compressor | **131** tests passing |
-| 04 | [**GigKavach**](https://github.com/Saatwik-V/DEVTrails) | Parametric income protection for gig workers | Hackathon build |
-| 05 | [**PathSnap**](https://github.com/Saatwik-V/PathSnap-MapMatching) | Noisy GPS to the road route driven | **88.9%** point accuracy, **99.0%** continuity |
-| 06 | [**UDP Alerts**](https://github.com/Saatwik-V/reliable-group-notification) | Reliable group notifications over UDP | **300** ACKs, 15 local clients |
+<p align="center">
+  <a href="https://github.com/Saatwik-V/Distributed-Fraud-Monitoring-System"><img src="assets/card-fraud.svg" width="400" alt="Fraud Monitor: near real-time distributed fraud detection, 0 mismatches on baseline"></a>
+  <a href="https://github.com/Saatwik-V/drug-interaction-risk-discovery"><img src="assets/card-drug.svg" width="400" alt="Drug Interactions: indirect interaction paths, 219,040 pairs preprocessed"></a>
+  <a href="https://github.com/Saatwik-V/Software-Engineering-Jackfruit"><img src="assets/card-jackfruit.svg" width="400" alt="Jackfruit: lossless Huffman file compressor, 131 tests passing"></a>
+  <a href="https://github.com/Saatwik-V/DEVTrails"><img src="assets/card-gigkavach.svg" width="400" alt="GigKavach: parametric income protection for gig workers, hackathon build"></a>
+  <a href="https://github.com/Saatwik-V/PathSnap-MapMatching"><img src="assets/card-pathsnap.svg" width="400" alt="PathSnap: noisy GPS to the road route driven, 88.9% point accuracy"></a>
+  <a href="https://github.com/Saatwik-V/reliable-group-notification"><img src="assets/card-udp.svg" width="400" alt="UDP Alerts: reliable group notifications, 300 ACKs from 15 local clients"></a>
+</p>
 
 ## `~ $ git log --projects`
 
 <img src="assets/timeline.svg" width="100%" alt="Timeline of the pinned projects by first commit">
 
-## `~ $ cat fraud-monitor.md`
+## `~ $ cat projects/*.md`
+
+Click a project to open the details.
+
+<details>
+<summary><b>Fraud Monitor</b> · <code>cat fraud-monitor.md</code></summary>
 
 **[Near real-time distributed fraud monitoring](https://github.com/Saatwik-V/Distributed-Fraud-Monitoring-System)** · team project
 
@@ -56,7 +66,10 @@ Kafka → Spark Structured Streaming → Iceberg on HDFS → Streamlit dashboard
 - **My part:** Kafka ingestion (KRaft broker, `acks=all` producer, on-time and late-data modes), topic verification, producer-side evidence
 - `Kafka` `PySpark` `HDFS` `Apache Iceberg` `Streamlit`
 
-## `~ $ cat drug-interactions.md`
+</details>
+
+<details>
+<summary><b>Drug Interactions</b> · <code>cat drug-interactions.md</code></summary>
 
 **[Multi-hop drug interaction discovery](https://github.com/Saatwik-V/drug-interaction-risk-discovery)** · academic prototype, synthetic patients
 
@@ -70,7 +83,10 @@ PostgreSQL (patients, prescriptions) + Neo4j (interaction edges)
 - bcrypt password hashing and JWT sessions in HttpOnly cookies
 - `Next.js` `TypeScript` `PostgreSQL` `Neo4j` `Docker`
 
-## `~ $ cat jackfruit.md`
+</details>
+
+<details>
+<summary><b>Jackfruit</b> · <code>cat jackfruit.md</code></summary>
 
 **[Jackfruit](https://github.com/Saatwik-V/Software-Engineering-Jackfruit): Huffman file compressor** · team project
 
@@ -83,7 +99,10 @@ file → frequency table → Huffman tree → bit stream → .jack archive + CRC
 - **My part:** led a 4-member Scrum team (48 story points in Sprint 1); architecture, compression pipeline and interactive menu
 - `C++17` `CMake` `GoogleTest` `GitHub Actions`
 
-## `~ $ cat gigkavach.md`
+</details>
+
+<details>
+<summary><b>GigKavach</b> · <code>cat gigkavach.md</code></summary>
 
 **[GigKavach](https://github.com/Saatwik-V/DEVTrails): parametric income protection** · team hackathon project
 
@@ -97,7 +116,10 @@ weather and disruption signals → pin-code disruption index
 - **My part:** ML and fraud detection, plus frontend, integration and WhatsApp bot work
 - `FastAPI` `React` `XGBoost` `scikit-learn`
 
-## `~ $ cat pathsnap.md`
+</details>
+
+<details>
+<summary><b>PathSnap</b> · <code>cat pathsnap.md</code></summary>
 
 **[PathSnap](https://github.com/Saatwik-V/PathSnap-MapMatching): map matching and route reconstruction** · team project
 
@@ -115,7 +137,10 @@ GPS points → KD-tree candidates → classifier → HMM + Viterbi → connectiv
 - Five model families compared with trip-grouped cross-validation, then Optuna tuning
 - `Python` `scikit-learn` `Optuna` `FastAPI` `Streamlit`
 
-## `~ $ cat udp-alerts.md`
+</details>
+
+<details>
+<summary><b>UDP Alerts</b> · <code>cat udp-alerts.md</code></summary>
 
 **[Reliable group notification](https://github.com/Saatwik-V/reliable-group-notification)** · team project
 
@@ -127,6 +152,8 @@ server ◀──────── ACK ───────── clients      
 - A recorded localhost run with 15 clients and 20 messages logged **300** acknowledgements and 100% delivery
 - **My part:** reliability layer, priority queue, queue-full handling, selective messaging, performance scripts
 - `Python` `UDP sockets` `threading`
+
+</details>
 
 ## `~ $ cat research.md`
 
