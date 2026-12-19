@@ -11,8 +11,8 @@
 <p align="center">
   <img src="assets/num-cgpa.svg" width="160" alt="CGPA 9.94 out of 10">
   <a href="https://leetcode.com/u/Saatwik_V/"><img src="assets/num-leetcode.svg" width="160" alt="267 LeetCode problems solved"></a>
-  <img src="assets/num-scholarship.svg" width="160" alt="Prof. MRD Scholarship, 3 semesters">
-  <img src="assets/num-contributions.svg" width="160" alt="More than 460 GitHub contributions in the past year">
+  <img src="assets/num-scholarship.svg" width="160" alt="Prof. MRD Scholarship, 4 semesters">
+  <img src="assets/num-contributions.svg" width="160" alt="More than 470 GitHub contributions in the past year">
 </p>
 
 ## `~ $ whoami`
@@ -20,7 +20,7 @@
 ```text
 V Saatwik
 B.Tech Computer Science & Engineering, PES University, Bengaluru (2024 - 2028)
-CGPA 9.94/10 · Prof. MRD Scholarship (3 semesters)
+CGPA 9.94/10 · Prof. MRD Scholarship (4 semesters)
 Research Associate, CCBD-CDSAML Lab (Jul 2026 - present)
 focus: full-stack and backend software engineering · data systems · ML
 Captain, PES University cricket team · Infini Cup and Udaan Cup champions
@@ -62,7 +62,7 @@ Kafka → Spark Structured Streaming → Iceberg on HDFS → Streamlit dashboard
 | Master and driver failure | Pass, after manual restart from the same checkpoint |
 | Data later than the watermark | 7 late rows absent, as expected |
 
-- 2,000 transactions in, scored in 10-second micro-batches by 3 sliding-window rules and 1 stateless rule
+- 2,000 transactions in, scored by 3 sliding-window rules and 1 stateless rule on a 10-second trigger
 - **My part:** Kafka ingestion (KRaft broker, `acks=all` producer, on-time and late-data modes), topic verification, producer-side evidence
 - `Kafka` `PySpark` `HDFS` `Apache Iceberg` `Streamlit`
 
