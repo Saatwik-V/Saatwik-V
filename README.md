@@ -1,4 +1,7 @@
-<img src="assets/hero.svg" width="100%" alt="V Saatwik, computer science undergraduate at PES University and research associate. I build backend, data and machine learning systems. CGPA 9.94, 267 LeetCode problems, 470+ GitHub contributions, 4 semesters of MRD scholarship. A laptop runs the fraud monitoring and drug interaction pipelines.">
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/hero-phone.svg">
+  <img src="assets/hero.svg" width="100%" alt="V Saatwik, computer science undergraduate at PES University and research associate. I build backend, data and machine learning systems. CGPA 9.94, 267 LeetCode problems, 470+ GitHub contributions, 4 semesters of MRD scholarship. A laptop runs the fraud monitoring and drug interaction pipelines.">
+</picture>
 
 <p align="center">
 <br>
@@ -101,8 +104,14 @@ The server sends prioritised ALERTs, clients reply with ACKs, and unacknowledged
 
 ## `~ $ cat stack.txt`
 
-<img src="assets/toolbox.svg" width="100%" alt="Languages: Python, TypeScript, JavaScript, C++, C, SQL. Backend and web: FastAPI, Node.js, Next.js, React, REST APIs, JWT, PostgreSQL, Neo4j. Data and ML: Kafka, PySpark, Iceberg, HDFS, scikit-learn, XGBoost, TensorFlow, HuggingFace. Engineering: Git, GitHub Actions, Docker, Linux, GoogleTest, Vitest, Claude Code.">
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/toolbox-phone.svg">
+  <img src="assets/toolbox.svg" width="100%" alt="Languages: Python, TypeScript, JavaScript, C++, C, SQL. Backend and web: FastAPI, Node.js, Next.js, React, REST APIs, JWT, PostgreSQL, Neo4j. Data and ML: Kafka, PySpark, Iceberg, HDFS, scikit-learn, XGBoost, TensorFlow, HuggingFace. Engineering: Git, GitHub Actions, Docker, Linux, GoogleTest, Vitest, Claude Code.">
+</picture>
 
 ## `~ $ open portfolio`
 
-<a href="https://v-saatwik.vercel.app/#contact"><img src="assets/signoff.svg" width="100%" alt="Looking for a Summer 2027 software engineering internship? Open the portfolio."></a>
+<a href="https://v-saatwik.vercel.app/#contact"><picture>
+  <source media="(max-width: 640px)" srcset="assets/signoff-phone.svg">
+  <img src="assets/signoff.svg" width="100%" alt="Looking for a Summer 2027 software engineering internship? Open the portfolio.">
+</picture></a>
