@@ -26,8 +26,8 @@ Click a picture to open the project.
 <p align="center">
 <a href="https://github.com/Saatwik-V/Distributed-Fraud-Monitoring-System"><img src="assets/tile-fraud.svg" width="404" alt="Fraud Monitor: near real-time distributed fraud detection, 0 mismatches on the baseline run"></a>
 <a href="https://github.com/Saatwik-V/drug-interaction-risk-discovery"><img src="assets/tile-drug.svg" width="404" alt="Drug Interactions: multi-hop drug interaction discovery, 219,040 pairs preprocessed"></a>
-<a href="https://github.com/Saatwik-V/Software-Engineering-Jackfruit"><img src="assets/tile-jackfruit.svg" width="404" alt="Jackfruit: lossless Huffman file compressor, 131 tests passing"></a>
-<a href="https://github.com/Saatwik-V/DEVTrails"><img src="assets/tile-gigkavach.svg" width="404" alt="GigKavach: income protection for gig workers, per pin code disruption index"></a>
+<a href="https://github.com/Saatwik-V/huffman-file-compressor"><img src="assets/tile-huffman.svg" width="404" alt="Huffman Compressor: lossless file compression with CRC-32 checks, 131 tests passing"></a>
+<a href="https://github.com/Saatwik-V/gigkavach-parametric-insurance"><img src="assets/tile-gigkavach.svg" width="404" alt="GigKavach: income protection for gig workers, per pin code disruption index"></a>
 <a href="https://github.com/Saatwik-V/PathSnap-MapMatching"><img src="assets/tile-pathsnap.svg" width="404" alt="PathSnap: noisy GPS in, the road route out, 88.9% point accuracy"></a>
 <a href="https://github.com/Saatwik-V/reliable-group-notification"><img src="assets/tile-udp.svg" width="404" alt="UDP Alerts: reliable group notifications, 300 ACKs from 15 local clients"></a>
 </p>
@@ -58,7 +58,7 @@ PostgreSQL holds patients and prescriptions, Neo4j holds the interaction edges, 
 </details>
 
 <details>
-<summary><code>cat jackfruit.md</code>&nbsp; a Huffman file compressor with 131 tests</summary>
+<summary><code>cat huffman-compressor.md</code>&nbsp; a Huffman file compressor with 131 tests</summary>
 <br>
 
 File to frequency table to Huffman tree to bit stream, saved as a `.jack` archive with a CRC-32 check. C++17, team of 4.
