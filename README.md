@@ -1,6 +1,6 @@
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/hero-phone.svg">
-  <img src="assets/hero.svg" width="100%" alt="V Saatwik, computer science undergraduate at PES University and research associate. I build backend, data and machine learning systems. CGPA 9.94, 267 LeetCode problems, 470+ GitHub contributions, 4 semesters of MRD scholarship. A laptop runs the fraud monitoring and drug interaction pipelines.">
+  <source media="(max-width: 640px)" srcset="assets/hero-phone-v3.svg">
+  <img src="assets/hero-v3.svg" width="100%" alt="V Saatwik, computer science undergraduate at PES University and research associate. I build backend, data and machine learning systems. CGPA 9.94, 267 LeetCode problems, 470+ GitHub contributions, 4 semesters of MRD scholarship. A laptop runs the fraud monitoring and drug interaction pipelines.">
 </picture>
 
 <p align="center">
