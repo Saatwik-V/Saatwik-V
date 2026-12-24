@@ -1,6 +1,6 @@
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/hero-phone-v3.svg">
-  <img src="assets/hero-v3.svg" width="100%" alt="V Saatwik, computer science undergraduate at PES University and research associate. I build backend, data and machine learning systems. CGPA 9.94, 267 LeetCode problems, 470+ GitHub contributions, 4 semesters of MRD scholarship. A laptop runs the fraud monitoring and drug interaction pipelines.">
+  <source media="(max-width: 640px)" srcset="assets/hero-phone-v4.svg">
+  <img src="assets/hero-v4.svg" width="100%" alt="V Saatwik, computer science undergraduate at PES University and research associate. I build backend, data and machine learning systems. CGPA 9.94, 267 LeetCode problems, 470+ GitHub contributions, 4 semesters of MRD scholarship. A laptop runs the fraud monitoring and drug interaction pipelines.">
 </picture>
 
 <p align="center">
@@ -112,6 +112,6 @@ The server sends prioritised ALERTs, clients reply with ACKs, and unacknowledged
 ## `~ $ open portfolio`
 
 <a href="https://v-saatwik.vercel.app/#contact"><picture>
-  <source media="(max-width: 640px)" srcset="assets/signoff-phone.svg">
-  <img src="assets/signoff.svg" width="100%" alt="Looking for a Summer 2027 software engineering internship? Open the portfolio.">
+  <source media="(max-width: 640px)" srcset="assets/signoff-phone-v2.svg">
+  <img src="assets/signoff-v2.svg" width="100%" alt="Got a hard problem? Send it over. Open the portfolio.">
 </picture></a>
