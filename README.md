@@ -26,7 +26,7 @@ Click a picture to open the project.
 <p align="center">
 <a href="https://github.com/Saatwik-V/Distributed-Fraud-Monitoring-System"><img src="assets/tile-fraud.svg" width="404" alt="Fraud Monitor: near real-time distributed fraud detection, 0 mismatches on the baseline run"></a>
 <a href="https://github.com/Saatwik-V/drug-interaction-risk-discovery"><img src="assets/tile-drug.svg" width="404" alt="Drug Interactions: multi-hop drug interaction discovery, 219,040 pairs preprocessed"></a>
-<a href="https://github.com/Saatwik-V/huffman-file-compressor"><img src="assets/tile-huffman.svg" width="404" alt="Huffman Compressor: lossless file compression with CRC-32 checks, 131 tests passing"></a>
+<a href="https://github.com/Saatwik-V/hullbox"><img src="assets/tile-hullbox.svg" width="404" alt="Hullbox: a Linux container runtime in C, 158 integration checks passing on a GitHub runner"></a>
 <a href="https://github.com/Saatwik-V/gigkavach-parametric-insurance"><img src="assets/tile-gigkavach.svg" width="404" alt="GigKavach: income protection for gig workers, per pin code disruption index"></a>
 <a href="https://github.com/Saatwik-V/PathSnap-MapMatching"><img src="assets/tile-pathsnap.svg" width="404" alt="PathSnap: noisy GPS in, the road route out, 88.9% point accuracy"></a>
 <a href="https://github.com/Saatwik-V/reliable-group-notification"><img src="assets/tile-udp.svg" width="404" alt="UDP Alerts: reliable group notifications, 300 ACKs from 15 local clients"></a>
@@ -58,13 +58,15 @@ PostgreSQL holds patients and prescriptions, Neo4j holds the interaction edges, 
 </details>
 
 <details>
-<summary><code>cat huffman-compressor.md</code>&nbsp; a Huffman file compressor with 131 tests</summary>
+<summary><code>cat hullbox.md</code>&nbsp; a Linux container runtime in C, tested on Ubuntu's own kernel</summary>
 <br>
 
-File to frequency table to Huffman tree to bit stream, saved as a `.jack` archive with a CRC-32 check. C++17, team of 4.
+Starts a program in its own user, mount, PID, network, UTS and IPC namespaces, on an overlayfs root, behind a seccomp allow-list and cgroup v2 limits. No daemon. Personal project, about 4,900 lines of C and no dependencies.
 
-- **My part:** led the Scrum team (48 story points in Sprint 1); architecture, compression pipeline and the interactive menu
-- Unit, integration, system and fuzz tests, with sanitizer builds in CI and warnings treated as errors
+- Container root is an unprivileged user on the host; published ports go through a bridge and an nftables map
+- 97 unit tests, plus 158 integration checks on a GitHub Actions runner and 28 more inside an Ubuntu 24.04 VM
+- Its tests found 8 real bugs, written up with fixes. One example: the kernel clears the parent-death signal when a process changes user, so a crashed monitor left the container running
+- Not production-grade: it runs as root on the host, has no image registry, and has not been run on bare metal
 
 </details>
 
