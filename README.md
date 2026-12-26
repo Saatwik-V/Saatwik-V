@@ -32,6 +32,10 @@ Click a picture to open the project.
 <a href="https://github.com/Saatwik-V/reliable-group-notification"><img src="assets/tile-udp.svg" width="404" alt="UDP Alerts: reliable group notifications, 300 ACKs from 15 local clients"></a>
 </p>
 
+<p align="center">
+<a href="https://github.com/Saatwik-V/minigit-c"><img src="assets/tile-minigit.svg" width="808" alt="minigit: a Git-compatible version control system in C, 74,000 checks per run, compared with real Git"></a>
+</p>
+
 **Want the engineering details?** Open a file.
 
 <details>
@@ -67,6 +71,19 @@ Starts a program in its own user, mount, PID, network, UTS and IPC namespaces, o
 - 97 unit tests, plus 158 integration checks on a GitHub Actions runner and 28 more inside an Ubuntu 24.04 VM
 - Its tests found 8 real bugs, written up with fixes. One example: the kernel clears the parent-death signal when a process changes user, so a crashed monitor left the container running
 - Not production-grade: it runs as root on the host, has no image registry, and has not been run on bare metal
+
+</details>
+
+<details>
+<summary><code>cat minigit.md</code>&nbsp; a Git-compatible version control system in C, checked against real Git</summary>
+<br>
+
+Started as an operating-systems course lab and rebuilt into a small Git in C with no dependencies. Objects are stored by SHA-256 in Git's own byte format. Course skeleton credited in the repo.
+
+- Commands: add, commit, status, diff (Myers), branch, checkout, tag, merge with conflict markers, fsck and a mark-and-sweep gc
+- Object ids match real Git in SHA-256 mode on random inputs, and one test run makes about 74,000 checks
+- Clean under AddressSanitizer and UBSan, and a mutation check plants 16 bugs that all get caught
+- Not a full Git: local only, no packfiles, no rename detection
 
 </details>
 
