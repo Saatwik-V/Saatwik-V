@@ -29,11 +29,11 @@ Click a picture to open the project.
 <a href="https://github.com/Saatwik-V/hullbox"><img src="assets/tile-hullbox.svg" width="404" alt="Hullbox: a Linux container runtime in C, 158 integration checks passing on a GitHub runner"></a>
 <a href="https://github.com/Saatwik-V/gigkavach-parametric-insurance"><img src="assets/tile-gigkavach.svg" width="404" alt="GigKavach: income protection for gig workers, per pin code disruption index"></a>
 <a href="https://github.com/Saatwik-V/PathSnap-MapMatching"><img src="assets/tile-pathsnap.svg" width="404" alt="PathSnap: noisy GPS in, the road route out, 88.9% point accuracy"></a>
-<a href="https://github.com/Saatwik-V/reliable-group-notification"><img src="assets/tile-udp.svg" width="404" alt="UDP Alerts: reliable group notifications, 300 ACKs from 15 local clients"></a>
+<a href="https://github.com/Saatwik-V/reliable-group-notification"><img src="assets/tile-udp.svg" width="404" alt="UDP Alerts: reliable group notifications, 99.95% delivered at 30% simulated packet loss"></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/Saatwik-V/minigit-c"><img src="assets/tile-minigit.svg" width="808" alt="minigit: a Git-compatible version control system in C, 74,000 checks per run, compared with real Git"></a>
+<a href="https://github.com/Saatwik-V/minigit-c"><img src="assets/tile-minigit.svg" width="808" alt="minigit: a Git-compatible version control system in C, 73,933 checks per run, compared with real Git"></a>
 </p>
 
 **Want the engineering details?** Open a file.
@@ -81,7 +81,7 @@ Starts a program in its own user, mount, PID, network, UTS and IPC namespaces, o
 Started as an operating-systems course lab and rebuilt into a small Git in C with no dependencies. Objects are stored by SHA-256 in Git's own byte format. Course skeleton credited in the repo.
 
 - Commands: add, commit, status, diff (Myers), branch, checkout, tag, merge with conflict markers, fsck and a mark-and-sweep gc
-- Object ids match real Git in SHA-256 mode on random inputs, and one test run makes about 74,000 checks
+- Object ids match real Git in SHA-256 mode on random inputs, and one test run makes 73,933 checks
 - Clean under AddressSanitizer and UBSan, and a mutation check plants 16 bugs that all get caught
 - Not a full Git: local only, no packfiles, no rename detection
 
@@ -114,10 +114,11 @@ KD-tree candidates, a classifier, then an HMM with Viterbi decoding and connecti
 <summary><code>cat udp-alerts.md</code>&nbsp; prioritised alerts over UDP that retry until they are acknowledged</summary>
 <br>
 
-The server sends prioritised ALERTs, clients reply with ACKs, and unacknowledged messages are retransmitted after a timeout. Python sockets and threads, team project.
+The server sends prioritised ALERTs, clients reply with ACKs, and unacknowledged messages are retransmitted after a timeout. Python standard library only. Course team project, later reworked.
 
-- **My part:** reliability layer, priority queue, queue-full handling, selective messaging and performance scripts
-- A recorded localhost run with 15 clients and 20 messages logged 300 acknowledgements
+- **My part:** reliability layer, priority queue, queue-full handling, selective messaging and performance scripts; later rebuilt the reliability layer with versioned CRC-checked packets, adaptive retransmission timeouts and duplicate suppression
+- In a seeded simulation with 30% packet loss, 99.95% of alerts were delivered, against 70.9% for plain UDP (simulated, not a real network)
+- 301 automated tests, run in CI on Python 3.10 to 3.13
 
 </details>
 
