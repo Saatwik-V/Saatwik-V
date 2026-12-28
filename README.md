@@ -56,9 +56,12 @@ Kafka feeds Spark Structured Streaming, which writes to Iceberg tables on HDFS a
 
 PostgreSQL holds patients and prescriptions, Neo4j holds the interaction edges, and a Next.js app ties them together. Academic prototype on synthetic patients.
 
-- **Live demo:** [rxgraph-demo.vercel.app](https://rxgraph-demo.vercel.app), with a guided tour, an interactive multi-hop graph and demo logins. The app runs on Vercel with PostgreSQL on Neon and Neo4j on Aura, all free tiers
+- **Live demo:** [rxgraph-demo.vercel.app](https://rxgraph-demo.vercel.app), with four demo doctors, an interactive multi-hop graph and a guided tour. On the demo patient shown below, a pairwise lookup finds 12 interactions and the graph finds 25 findings, 13 of them running through other drugs. The app runs on Vercel with PostgreSQL on Neon and Neo4j on Aura, all free tiers
 - The demo serves 343 drugs and 20,217 interactions from DDInter (CC BY-NC-SA 4.0) with 36 synthetic patients; the full local pipeline preprocessed 219,040 canonical pairs across 1,968 drugs
 - PL/pgSQL functions, an audit trigger, role-based access control, bcrypt and JWT sessions in HttpOnly cookies
+- [Watch the 68-second walkthrough](https://github.com/Saatwik-V/drug-interaction-risk-discovery#watch-the-walkthrough)
+
+<a href="https://rxgraph-demo.vercel.app"><img src="assets/live-rxgraph-patient.webp" width="100%" alt="The live RxGraph demo: a patient page with a graph of six drugs, severity filters and a list of 25 findings"></a>
 
 </details>
 
@@ -108,7 +111,10 @@ KD-tree candidates, a classifier, then an HMM with Viterbi decoding and connecti
 - **My part:** ML architecture, model comparison and tuning, the HMM and Viterbi decoder
 - On 10 held-out trips the full pipeline reached 88.9% point accuracy, against 86.3% for the classifier alone
 - **Live demo:** [pathsnap-replay.vercel.app](https://pathsnap-replay.vercel.app), a replay of the saved results on all 10 held-out trips, with a guided tour and a stage-by-stage view
+- [Watch the 63-second walkthrough](https://github.com/Saatwik-V/PathSnap-MapMatching#watch-the-walkthrough)
 - Route continuity (99.0%) only shows the route is connected, not that it is right; the main error is the wrong direction of a street
+
+<a href="https://pathsnap-replay.vercel.app"><img src="assets/live-pathsnap-replay.webp" width="100%" alt="The live PathSnap replay: a real trip on a map with noisy GPS points, the true route and the matched route"></a>
 
 </details>
 
