@@ -56,6 +56,7 @@ Kafka feeds Spark Structured Streaming, which writes to Iceberg tables on HDFS a
 
 PostgreSQL holds patients and prescriptions, Neo4j holds the interaction edges, and a Next.js app ties them together. Academic prototype on synthetic patients.
 
+- **Live demo:** [rxgraph-demo.vercel.app](https://rxgraph-demo.vercel.app), with a guided tour, an interactive multi-hop graph and demo logins. The app runs on Vercel with PostgreSQL on Neon and Neo4j on Aura, all free tiers
 - 219,040 canonical drug pairs from two public sources; the demo uses a curated set of 10 drugs and 9 pairs
 - PL/pgSQL functions, an audit trigger, role-based access control, bcrypt and JWT sessions in HttpOnly cookies
 
@@ -106,6 +107,7 @@ KD-tree candidates, a classifier, then an HMM with Viterbi decoding and connecti
 
 - **My part:** ML architecture, model comparison and tuning, the HMM and Viterbi decoder
 - On 10 held-out trips the full pipeline reached 88.9% point accuracy, against 86.3% for the classifier alone
+- **Live demo:** [pathsnap-replay.vercel.app](https://pathsnap-replay.vercel.app), a replay of the saved results on all 10 held-out trips, with a guided tour and a stage-by-stage view
 - Route continuity (99.0%) only shows the route is connected, not that it is right; the main error is the wrong direction of a street
 
 </details>
