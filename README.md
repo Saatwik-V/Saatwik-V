@@ -99,7 +99,7 @@ Started as an operating-systems course lab and rebuilt into a small Git in C wit
 - Not a full Git: local only, no packfiles, no rename detection
 - **Browser demo:** [minigit-demo.vercel.app](https://minigit-demo.vercel.app) runs the same C code compiled to WebAssembly. Type any text and the real code gives it a SHA-256 name (the same name real Git gives it in SHA-256 mode, checked against Git in the tests), then an eight-step tour that makes commits, merges and resolves a conflict while the history graph draws itself. Nothing is uploaded; it has no file permission bits or symlinks, which WebAssembly lacks
 
-<a href="https://minigit-demo.vercel.app"><img src="assets/live-minigit-demo.webp" width="100%" alt="The minigit browser demo: change hello to hellp and 56 of the 64 characters of the file's name change"></a>
+<a href="https://minigit-demo.vercel.app"><img src="assets/live-minigit-demo.webp" width="100%" alt="The minigit browser demo: change hello to hellp and 59 of the 64 characters of the file's name change"></a>
 
 </details>
 
@@ -122,9 +122,9 @@ KD-tree candidates, a classifier, then an HMM with Viterbi decoding and connecti
 
 - **My part:** ML architecture, model comparison and tuning, the HMM and Viterbi decoder
 - On 10 held-out trips the full pipeline reached 88.9% point accuracy, against 86.3% for the classifier alone
-- **Live demo:** [pathsnap-replay.vercel.app](https://pathsnap-replay.vercel.app), a replay of the saved results on all 10 held-out trips, with a guided tour and a stage-by-stage view
+- **Live demo:** [pathsnap-replay.vercel.app](https://pathsnap-replay.vercel.app), a replay of the saved results on all 10 held-out trips: it opens on the story of one real trip, then a map, a compare page and a method page
 - [Watch the 63-second walkthrough](https://github.com/Saatwik-V/PathSnap-MapMatching#watch-the-walkthrough)
-- Route continuity (99.0%) only shows the route is connected, not that it is right; the main error is the wrong direction of a street
+- Route continuity (99.0%) only shows the route is connected, not that it is right; about 40% of the remaining wrong points are the opposite-direction twin of the right road
 
 <a href="https://pathsnap-replay.vercel.app"><img src="assets/live-pathsnap-replay.webp" width="100%" alt="The live PathSnap replay: a real trip on a map with noisy GPS points, the true route and the matched route"></a>
 
@@ -140,7 +140,7 @@ The server sends prioritised ALERTs, clients reply with ACKs, and unacknowledged
 - **Live demo:** [udp-alerts-demo.vercel.app](https://udp-alerts-demo.vercel.app): the project's own Python runs in your browser over a simulated network. Drag the packet loss, open any packet to see its real bytes, turn off duplicate suppression and watch alerts show twice, or read and run the loaded source from a Python prompt in the page
 - In a seeded simulation with 30% packet loss, 99.95% of alerts were delivered, against 70.9% for plain UDP (simulated, not a real network)
 - On a GitHub runner, with the Linux kernel really dropping packets (`tc netem`, 600 alerts per row): at 30% loss UDP Alerts delivered 600 of 600 and plain UDP 418; at 50% loss 596 and 272. [The CI run](https://github.com/Saatwik-V/reliable-group-notification/actions/runs/52326037004); one run on loopback, not a multi-host network
-- [Watch the 75-second demo recording](https://github.com/Saatwik-V/reliable-group-notification#try-it-in-your-browser)
+- [Watch the 57-second demo recording](https://github.com/Saatwik-V/reliable-group-notification#try-it-in-your-browser)
 - 301 automated tests, run in CI on Python 3.10 to 3.13
 
 <a href="https://udp-alerts-demo.vercel.app"><img src="assets/live-udp-demo.webp" width="100%" alt="The live UDP Alerts demo at 50% packet loss: plain UDP shows 18 of 32 alerts, UDP Alerts shows 32 of 32"></a>
