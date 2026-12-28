@@ -97,9 +97,9 @@ Started as an operating-systems course lab and rebuilt into a small Git in C wit
 - Object ids match real Git in SHA-256 mode on random inputs, and one test run makes 73,933 checks
 - Clean under AddressSanitizer and UBSan, and a mutation check plants 16 bugs that all get caught
 - Not a full Git: local only, no packfiles, no rename detection
-- **Browser demo:** [minigit-demo.vercel.app](https://minigit-demo.vercel.app) runs the same C code compiled to WebAssembly, with an eight-step tour that makes commits, merges and resolves a conflict while the history graph draws itself. Nothing is uploaded; it has no file permission bits or symlinks, which WebAssembly lacks
+- **Browser demo:** [minigit-demo.vercel.app](https://minigit-demo.vercel.app) runs the same C code compiled to WebAssembly. Type any text and the real code gives it a SHA-256 name (the same name real Git gives it in SHA-256 mode, checked against Git in the tests), then an eight-step tour that makes commits, merges and resolves a conflict while the history graph draws itself. Nothing is uploaded; it has no file permission bits or symlinks, which WebAssembly lacks
 
-<a href="https://minigit-demo.vercel.app"><img src="assets/live-minigit-demo.webp" width="100%" alt="The minigit browser demo at the merge-conflict step: a terminal beside a commit graph with two branches and a conflicted file"></a>
+<a href="https://minigit-demo.vercel.app"><img src="assets/live-minigit-demo.webp" width="100%" alt="The minigit browser demo: change hello to hellp and 56 of the 64 characters of the file's name change"></a>
 
 </details>
 
