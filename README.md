@@ -24,7 +24,7 @@
 Click a picture to open the project.
 
 <p align="center">
-<a href="https://github.com/Saatwik-V/Distributed-Fraud-Monitoring-System"><img src="assets/tile-fraud.svg" width="404" alt="Fraud Monitor: near real-time distributed fraud detection, 0 mismatches on the baseline run"></a>
+<a href="https://github.com/Saatwik-V/Distributed-Fraud-Monitoring-System"><img src="assets/tile-fraud.svg" width="404" alt="Fraud Monitor: three detectors score payments within seconds, 86% of synthetic fraud flagged, live demo"></a>
 <a href="https://github.com/Saatwik-V/drug-interaction-risk-discovery"><img src="assets/tile-drug.svg" width="404" alt="Drug Interactions: multi-hop drug interaction discovery, live demo on 343 drugs and 20,217 interactions"></a>
 <a href="https://github.com/Saatwik-V/hullbox"><img src="assets/tile-hullbox.svg" width="404" alt="Hullbox: a Linux container runtime in C, 184 integration checks passing on a GitHub runner"></a>
 <a href="https://github.com/Saatwik-V/gigkavach-parametric-insurance"><img src="assets/tile-gigkavach.svg" width="404" alt="GigKavach: income protection for gig workers, per pin code disruption index"></a>
@@ -39,14 +39,19 @@ Click a picture to open the project.
 **Want the engineering details?** Open a file.
 
 <details>
-<summary><code>cat fraud-monitor.md</code>&nbsp; 2,000 payments scored in near real time, and checked against an answer key</summary>
+<summary><code>cat fraud-monitor.md</code>&nbsp; three detectors score payments within seconds, failure-tested, with a live demo</summary>
 <br>
 
-Kafka feeds Spark Structured Streaming, which writes to Iceberg tables on HDFS and a Streamlit dashboard. Team project.
+Kafka feeds Spark Structured Streaming, which scores each payment with fixed rules, a per-account behaviour model and an account graph, and writes the verdict and a plain-English reason to Iceberg tables on HDFS. Team project of three.
 
-- **My part:** Kafka ingestion (KRaft broker, `acks=all` producer, on-time and late-data modes), topic verification and producer-side evidence
-- 1,990 decisions and 129 alerts, with 0 mismatches against the expected answers
-- Passed an executor failure, and a master and driver failure after a manual restart from the same checkpoint
+- **Live demo:** [dist-fraudwatch.vercel.app](https://dist-fraudwatch.vercel.app), the website Sumukh built: a lens to find fraud in a flood of payments, a control room, a ring of mule accounts and a "break it" test. When the live system is not running it replays a recorded run and says so
+- **My part:** Kafka ingestion (an `acks=all` producer that never reorders events, late-data modes, topic verifier). The streaming engine and the experiments were shared with Shashank
+- On two days of payments the models never saw (86,532 payments, 793 of them fraud), all three detectors together flag 86% of the fraud, against 26% for the fixed rules alone
+- Seven failure tests on the same 5,000 payments (a killed Spark worker, driver, master, Kafka broker and HDFS data node, a stopped NameNode, every payment sent twice) each left 0 stored rows different: [the evidence](https://github.com/Saatwik-V/distributed-fraud-monitoring-system/blob/main/evidence/v2_failures/README.md)
+- The payments are synthetic and the fraud was designed by the team, so the scores show the system works, not how it would do at a bank
+- [Watch the 95-second walkthrough](https://github.com/Saatwik-V/distributed-fraud-monitoring-system#watch-it)
+
+<a href="https://dist-fraudwatch.vercel.app"><img src="assets/live-fraud-monitor.webp" width="100%" alt="The live Fraud Monitor landing page: a flood of 5,546 payments, 86 stopped, and a lens to find them"></a>
 
 </details>
 
