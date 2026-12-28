@@ -25,7 +25,7 @@ Click a picture to open the project.
 
 <p align="center">
 <a href="https://github.com/Saatwik-V/Distributed-Fraud-Monitoring-System"><img src="assets/tile-fraud.svg" width="404" alt="Fraud Monitor: near real-time distributed fraud detection, 0 mismatches on the baseline run"></a>
-<a href="https://github.com/Saatwik-V/drug-interaction-risk-discovery"><img src="assets/tile-drug.svg" width="404" alt="Drug Interactions: multi-hop drug interaction discovery, 219,040 pairs preprocessed"></a>
+<a href="https://github.com/Saatwik-V/drug-interaction-risk-discovery"><img src="assets/tile-drug.svg" width="404" alt="Drug Interactions: multi-hop drug interaction discovery, live demo on 343 drugs and 20,217 interactions"></a>
 <a href="https://github.com/Saatwik-V/hullbox"><img src="assets/tile-hullbox.svg" width="404" alt="Hullbox: a Linux container runtime in C, 158 integration checks passing on a GitHub runner"></a>
 <a href="https://github.com/Saatwik-V/gigkavach-parametric-insurance"><img src="assets/tile-gigkavach.svg" width="404" alt="GigKavach: income protection for gig workers, per pin code disruption index"></a>
 <a href="https://github.com/Saatwik-V/PathSnap-MapMatching"><img src="assets/tile-pathsnap.svg" width="404" alt="PathSnap: noisy GPS in, the road route out, 88.9% point accuracy"></a>
@@ -57,7 +57,7 @@ Kafka feeds Spark Structured Streaming, which writes to Iceberg tables on HDFS a
 PostgreSQL holds patients and prescriptions, Neo4j holds the interaction edges, and a Next.js app ties them together. Academic prototype on synthetic patients.
 
 - **Live demo:** [rxgraph-demo.vercel.app](https://rxgraph-demo.vercel.app), with a guided tour, an interactive multi-hop graph and demo logins. The app runs on Vercel with PostgreSQL on Neon and Neo4j on Aura, all free tiers
-- 219,040 canonical drug pairs from two public sources; the demo uses a curated set of 10 drugs and 9 pairs
+- The demo serves 343 drugs and 20,217 interactions from DDInter (CC BY-NC-SA 4.0) with 36 synthetic patients; the full local pipeline preprocessed 219,040 canonical pairs across 1,968 drugs
 - PL/pgSQL functions, an audit trigger, role-based access control, bcrypt and JWT sessions in HttpOnly cookies
 
 </details>
