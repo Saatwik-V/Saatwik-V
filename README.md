@@ -143,7 +143,7 @@ The server sends prioritised ALERTs, clients reply with ACKs, and unacknowledged
 - [Watch the 75-second demo recording](https://github.com/Saatwik-V/reliable-group-notification#try-it-in-your-browser)
 - 301 automated tests, run in CI on Python 3.10 to 3.13
 
-<a href="https://udp-alerts-demo.vercel.app"><img src="assets/live-udp-demo.webp" width="100%" alt="The live UDP Alerts demo: plain UDP and UDP Alerts side by side on the same lossy network, 20 of 32 alerts shown against 32 of 32"></a>
+<a href="https://udp-alerts-demo.vercel.app"><img src="assets/live-udp-demo.webp" width="100%" alt="The live UDP Alerts demo at 50% packet loss: plain UDP shows 18 of 32 alerts, UDP Alerts shows 32 of 32"></a>
 
 </details>
 
