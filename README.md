@@ -26,7 +26,7 @@ Click a picture to open the project.
 <p align="center">
 <a href="https://github.com/Saatwik-V/Distributed-Fraud-Monitoring-System"><img src="assets/tile-fraud.svg" width="404" alt="Fraud Monitor: near real-time distributed fraud detection, 0 mismatches on the baseline run"></a>
 <a href="https://github.com/Saatwik-V/drug-interaction-risk-discovery"><img src="assets/tile-drug.svg" width="404" alt="Drug Interactions: multi-hop drug interaction discovery, live demo on 343 drugs and 20,217 interactions"></a>
-<a href="https://github.com/Saatwik-V/hullbox"><img src="assets/tile-hullbox.svg" width="404" alt="Hullbox: a Linux container runtime in C, 158 integration checks passing on a GitHub runner"></a>
+<a href="https://github.com/Saatwik-V/hullbox"><img src="assets/tile-hullbox.svg" width="404" alt="Hullbox: a Linux container runtime in C, 184 integration checks passing on a GitHub runner"></a>
 <a href="https://github.com/Saatwik-V/gigkavach-parametric-insurance"><img src="assets/tile-gigkavach.svg" width="404" alt="GigKavach: income protection for gig workers, per pin code disruption index"></a>
 <a href="https://github.com/Saatwik-V/PathSnap-MapMatching"><img src="assets/tile-pathsnap.svg" width="404" alt="PathSnap: noisy GPS in, the road route out, 88.9% point accuracy"></a>
 <a href="https://github.com/Saatwik-V/reliable-group-notification"><img src="assets/tile-udp.svg" width="404" alt="UDP Alerts: reliable group notifications, 99.95% delivered at 30% simulated packet loss"></a>
@@ -72,9 +72,13 @@ PostgreSQL holds patients and prescriptions, Neo4j holds the interaction edges, 
 Starts a program in its own user, mount, PID, network, UTS and IPC namespaces, on an overlayfs root, behind a seccomp allow-list and cgroup v2 limits. No daemon. Personal project, about 4,900 lines of C and no dependencies.
 
 - Container root is an unprivileged user on the host; published ports go through a bridge and an nftables map
-- 97 unit tests, plus 158 integration checks on a GitHub Actions runner and 28 more inside an Ubuntu 24.04 VM
-- Its tests found 8 real bugs, written up with fixes. One example: the kernel clears the parent-death signal when a process changes user, so a crashed monitor left the container running
-- Not production-grade: it runs as root on the host, has no image registry, and has not been run on bare metal
+- 109 unit tests, 184 integration checks on a GitHub Actions runner, 37 more inside an Ubuntu 24.04 VM, and seeded fuzzers for the parsers and the importer
+- Containers are isolated from each other and from host services by default (`--link` opens a pair), and the program runs under an AppArmor profile where the kernel has one
+- Its tests found 8 real bugs and the fuzzers 2 more, written up with fixes. One example: the kernel clears the parent-death signal when a process changes user, so a crashed monitor left the container running
+- A CI job runs a scripted session of the real thing on the GitHub runner and records it; that recording is below
+- Not production-grade: it runs as root on the host, the AppArmor profile is small, there is no image registry, and it has not been run on bare metal
+
+<img src="https://raw.githubusercontent.com/Saatwik-V/hullbox/demo-media/hullbox-demo.gif" width="100%" alt="Terminal recording made by CI: Hullbox starts containers, shows root mapped to host uid 100000, a published port, containers isolated until linked, a blocked mount and an out-of-memory kill">
 
 </details>
 
