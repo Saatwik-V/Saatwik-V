@@ -132,8 +132,13 @@ KD-tree candidates, a classifier, then an HMM with Viterbi decoding and connecti
 The server sends prioritised ALERTs, clients reply with ACKs, and unacknowledged messages are retransmitted after a timeout. Python standard library only. Course team project, later reworked.
 
 - **My part:** reliability layer, priority queue, queue-full handling, selective messaging and performance scripts; later rebuilt the reliability layer with versioned CRC-checked packets, adaptive retransmission timeouts and duplicate suppression
+- **Live demo:** [udp-alerts-demo.vercel.app](https://udp-alerts-demo.vercel.app): the project's own Python runs in your browser over a simulated network. Drag the packet loss, open any packet to see its real bytes, turn off duplicate suppression and watch alerts show twice, or read and run the loaded source from a Python prompt in the page
 - In a seeded simulation with 30% packet loss, 99.95% of alerts were delivered, against 70.9% for plain UDP (simulated, not a real network)
+- On a GitHub runner, with the Linux kernel really dropping packets (`tc netem`, 600 alerts per row): at 30% loss UDP Alerts delivered 600 of 600 and plain UDP 418; at 50% loss 596 and 272. [The CI run](https://github.com/Saatwik-V/reliable-group-notification/actions/runs/52326037004); one run on loopback, not a multi-host network
+- [Watch the 75-second demo recording](https://github.com/Saatwik-V/reliable-group-notification#try-it-in-your-browser)
 - 301 automated tests, run in CI on Python 3.10 to 3.13
+
+<a href="https://udp-alerts-demo.vercel.app"><img src="assets/live-udp-demo.webp" width="100%" alt="The live UDP Alerts demo: plain UDP and UDP Alerts side by side on the same lossy network, 20 of 32 alerts shown against 32 of 32"></a>
 
 </details>
 
