@@ -61,12 +61,14 @@ Kafka feeds Spark Structured Streaming, which scores each payment with fixed rul
 
 PostgreSQL holds patients and prescriptions, Neo4j holds the interaction edges, and a Next.js app ties them together. Academic prototype on synthetic patients.
 
-- **Live demo:** [rxgraph-demo.vercel.app](https://rxgraph-demo.vercel.app), with four demo doctors, an interactive multi-hop graph and a guided tour. On the demo patient shown below, a pairwise lookup finds 12 interactions and the graph finds 25 findings, 13 of them running through other drugs. The app runs on Vercel with PostgreSQL on Neon and Neo4j on Aura, all free tiers
+- **Live demo:** [rxgraph-demo.vercel.app](https://rxgraph-demo.vercel.app), with four demo doctors, an interactive multi-hop graph and a guided tour. Its landing page is six hands-on screens whose chain search runs in your browser over the same 343-drug DDInter subset; swipe or use the browser's back button to move between them. On the demo patient shown below, a pairwise lookup finds 12 interactions and the graph finds 25 findings, 13 of them running through other drugs. The app runs on Vercel with PostgreSQL on Neon and Neo4j on Aura, all free tiers
 - The demo serves 343 drugs and 20,217 interactions from DDInter (CC BY-NC-SA 4.0) with 36 synthetic patients; the full local pipeline preprocessed 219,040 canonical pairs across 1,968 drugs
 - PL/pgSQL functions, an audit trigger, role-based access control, bcrypt and JWT sessions in HttpOnly cookies
-- [Watch the 68-second walkthrough](https://github.com/Saatwik-V/drug-interaction-risk-discovery#watch-the-walkthrough)
+- [Watch the landing page recording](https://github.com/Saatwik-V/drug-interaction-risk-discovery#try-it-in-the-browser) or the [68-second walkthrough](https://github.com/Saatwik-V/drug-interaction-risk-discovery#watch-the-walkthrough)
 
 <a href="https://rxgraph-demo.vercel.app"><img src="assets/live-rxgraph-patient.webp" width="100%" alt="The live RxGraph demo: a patient page with a graph of six drugs, severity filters and a list of 25 findings"></a>
+
+<a href="https://rxgraph-demo.vercel.app"><img src="assets/live-rxgraph-site.webp" width="100%" alt="The RxGraph landing page, section two: pick two of the patient's medicines and follow the chain through other drugs, with the graph on the left and the two chains found on the right"></a>
 
 </details>
 
@@ -125,9 +127,11 @@ KD-tree candidates, a classifier, then an HMM with Viterbi decoding and connecti
 
 - **My part:** ML architecture, model comparison and tuning, the HMM and Viterbi decoder
 - On 10 held-out trips the full pipeline reached 88.9% point accuracy, against 86.3% for the classifier alone
-- **Live demo:** [pathsnap-replay.vercel.app](https://pathsnap-replay.vercel.app), a replay of the saved results on all 10 held-out trips: it opens on the story of one real trip, then a map, a compare page and a method page
-- [Watch the 63-second walkthrough](https://github.com/Saatwik-V/PathSnap-MapMatching#watch-the-walkthrough)
+- **Live demo:** [pathsnap-replay.vercel.app](https://pathsnap-replay.vercel.app), a replay of the saved results on all 10 held-out trips: the front page is six screens, one at a time, on one real stretch of a trip (any of the ten can be picked: point at a dot, step through the classifier's wrong picks, flip between classifier, HMM and repair), then a map, a compare page and a method page
+- [Watch the front-page recording](https://github.com/Saatwik-V/PathSnap-MapMatching#the-front-page-section-by-section) or the [63-second walkthrough](https://github.com/Saatwik-V/PathSnap-MapMatching#watch-the-walkthrough)
 - Route continuity (99.0%) only shows the route is connected, not that it is right; about 40% of the remaining wrong points are the opposite-direction twin of the right road
+
+<a href="https://pathsnap-replay.vercel.app"><img src="assets/live-pathsnap-stages.webp" width="100%" alt="The live PathSnap front page, section three: the classifier's wrong picks on a real stretch of trip 76, with a ringed wrong pick and a switch between classifier, HMM and repair"></a>
 
 <a href="https://pathsnap-replay.vercel.app"><img src="assets/live-pathsnap-replay.webp" width="100%" alt="The live PathSnap replay: a real trip on a map with noisy GPS points, the true route and the matched route"></a>
 
