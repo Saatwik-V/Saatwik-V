@@ -81,7 +81,10 @@ Starts a program in its own user, mount, PID, network, UTS and IPC namespaces, o
 - Containers are isolated from each other and from host services by default (`--link` opens a pair), and the program runs under an AppArmor profile where the kernel has one
 - Its tests found 8 real bugs and the fuzzers 2 more, written up with fixes. One example: the kernel clears the parent-death signal when a process changes user, so a crashed monitor left the container running
 - A CI job runs a scripted session of the real thing on the GitHub runner and records it; that recording is below
+- **Browser lab:** [hullbox-lab.vercel.app](https://hullbox-lab.vercel.app). A container cannot run inside a web page, so the lab replays runs that CI recorded with the real binary on a GitHub runner: click the five walls of a container, turn the seccomp filter and AppArmor off over 15 escape attempts (4 real runs each) and watch which ones start to work, move the memory, process and CPU limits, and type commands in a terminal that replays 96 recorded ones and does not guess the rest. Some answers are not comforting, and it shows them
 - Not production-grade: it runs as root on the host, the AppArmor profile is small, there is no image registry, and it has not been run on bare metal
+
+<a href="https://hullbox-lab.vercel.app"><img src="assets/live-hullbox-lab.webp" width="100%" alt="The Hullbox browser lab: 15 escape attempts, two switches for the system-call filter and AppArmor, 12 of 15 stopped with the filter off"></a>
 
 <img src="https://raw.githubusercontent.com/Saatwik-V/hullbox/demo-media/hullbox-demo.gif" width="100%" alt="Terminal recording made by CI: Hullbox starts containers, shows root mapped to host uid 100000, a published port, containers isolated until linked, a blocked mount and an out-of-memory kill">
 
@@ -97,7 +100,7 @@ Started as an operating-systems course lab and rebuilt into a small Git in C wit
 - Object ids match real Git in SHA-256 mode on random inputs, and one test run makes 73,933 checks
 - Clean under AddressSanitizer and UBSan, and a mutation check plants 16 bugs that all get caught
 - Not a full Git: local only, no packfiles, no rename detection
-- **Browser demo:** [minigit-demo.vercel.app](https://minigit-demo.vercel.app) runs the same C code compiled to WebAssembly. Type any text and the real code gives it a SHA-256 name (the same name real Git gives it in SHA-256 mode, checked against Git in the tests), then an eight-step tour that makes commits, merges and resolves a conflict while the history graph draws itself. Nothing is uploaded; it has no file permission bits or symlinks, which WebAssembly lacks
+- **Browser demo:** [minigit-demo.vercel.app](https://minigit-demo.vercel.app) runs the same C code compiled to WebAssembly. Type any text and the real code gives it a SHA-256 name (the same name real Git gives it in SHA-256 mode, checked against Git in the tests), then an eight-step tour that makes commits, merges and resolves a conflict while the history graph draws itself. The terminal is a small shell over the real program: pipes, redirects, `$(...)`, history with `!!`, `grep`, `diff`, and `git` as an alias for minigit, with a clear error for anything it does not know. Swipe or use the browser's back button to move between sections Nothing is uploaded; it has no file permission bits or symlinks, which WebAssembly lacks
 
 <a href="https://minigit-demo.vercel.app"><img src="assets/live-minigit-demo.webp" width="100%" alt="The minigit browser demo: change hello to hellp and 59 of the 64 characters of the file's name change"></a>
 
